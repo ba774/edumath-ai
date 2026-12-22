@@ -137,17 +137,23 @@ $("mode").onchange=e=>{mode=e.target.value;loadExercise();};
 $("limit").onchange=e=>{timeLimit=+e.target.value;remaining=timeLimit;if(mode==="test")loadExercise();};
 let typeupAudioUrl=null,typeupAudio=null;
 function browserSpeak(text,voiceChoice,rateChoice){
- if(!("speechSynthesis" in window))throw new Error("Dieser Browser unterstützt keine Sprachausgabe.");
- const voices=speechSynthesis.getVoices();
- const austrian=voiceChoice.startsWith("de-AT");
- const male=voiceChoice.includes("Jonas")||voiceChoice.includes("Conrad");
- const lang=austrian?"de-AT":"de-DE";
- let pool=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase()));
- if(!pool.length)pool=voices.filter(v=>v.lang.toLowerCase().startsWith("de"));
- if(!pool.length)throw new Error("Keine deutsche Stimme auf diesem Gerät gefunden. In Windows unter Einstellungen > Zeit und Sprache > Sprache eine deutsche Sprachstimme hinzufügen.");
- const named=pool.find(v=>male?/male|jonas|conrad|markus|stefan/i.test(v.name):/female|ingrid|katja|anna|helena/i.test(v.name));
- const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang;utterance.voice=named||pool[0];utterance.rate=rateChoice==="slow"?.78:rateChoice==="normal"?.96:.86;utterance.pitch=1.02;
- speechSynthesis.cancel();speechSynthesis.speak(utterance);
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))throw new Error("Dieser Browser unterstützt keine Sprachausgabe.");
+  const synth=window.speechSynthesis;
+  const voices=synth.getVoices();
+  const austrian=voiceChoice.startsWith("de-AT");
+  const lang=austrian?"de-AT":"de-DE";
+  const male=voiceChoice.includes("Jonas")||voiceChoice.includes("Conrad");
+  let pool=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+  if(!pool.length)pool=voices.filter(v=>v.lang.toLowerCase().startsWith("de"));
+  const named=pool.find(v=>male?/male|jonas|conrad|markus|stefan/i.test(v.name):/female|ingrid|katja|anna|helena/i.test(v.name));
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=lang;
+  if(named||pool[0])utterance.voice=named||pool[0];
+  utterance.rate=rateChoice==="slow"?.78:rateChoice==="normal"?.96:.86;
+  utterance.pitch=1.02;
+  synth.cancel();
+  synth.speak(utterance);
+  return utterance;
 }
 // TYPE UP local TTS is initialized by the module below.
 $("reveal").onclick=()=>{revealed=true;renderPrompt();};$("prev").onclick=()=>{if(exercise>0)exercise--;else if(stage>0){stage--;exercise=1}loadExercise()};$("next").onclick=()=>{if(mode==="errors"){loadExercise();return;}if(exercise<lessons[stage].length-3)exercise++;else if(stage<11){stage++;exercise=0}else{$("feedback").textContent="Du hast alle Lernstufen und 72 Trainingseinheiten erreicht!";return}loadExercise()};
@@ -170,17 +176,25 @@ $("syncNow").onclick=()=>syncCurrentProfile(true);$("authLogout").onclick=async(
 const storedKey=localStorage.getItem(AUTH_KEY);if(storedKey){$("supabasePublicKey").value=storedKey;connectSupabase(storedKey).then(()=>{supabaseClient?.auth.getSession().then(({data})=>{updateAuthUI(data.session);if(data.session)loadCloudProfile();});});}
 render();loadExercise();
 </script>
-<script type="module">
-const BASE="https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/main/web/";\nconst JS_BASE="https://cdn.jsdelivr.net/gh/apptor/apptor-tiny-tts-at@main/web/";
-const $=id=>document.getElementById(id);
-let engine=null,ctx=null,loading=null,activeSources=[];
-const cacheName="typeup-apptor-tts-v1";
-async function bytes(path){const url=BASE+path;try{const c=await caches.open(cacheName),hit=await c.match(url);if(hit)return new Uint8Array(await hit.arrayBuffer());}catch{}const r=await fetch(url);if(!r.ok)throw new Error("Modell-Datei nicht erreichbar: "+path+" ("+r.status+")");const b=await r.arrayBuffer();try{const c=await caches.open(cacheName);await c.put(url,new Response(b.slice(0),{headers:{"content-type":"application/octet-stream"}}));}catch{}return new Uint8Array(b);}
-async function json(path){const r=await fetch(BASE+path);if(!r.ok)throw new Error("Konfigurationsdatei fehlt: "+path);return r.json();}
-async function init(){if(engine)return engine;if(loading)return loading;loading=(async()=>{$("feedback").textContent="Kostenlose Sprachmodelle werden geladen (beim ersten Mal etwa 50 MB).";async function importRemoteModule(path){return import(JS_BASE+path)}
-   const [{G2P,makeFrontEnd,Voice},ort]=await Promise.all([importRemoteModule("apptor-tts.js"),importRemoteModule("ort/ort.wasm.min.mjs")]);ort.env.wasm.wasmPaths=JS_BASE+"ort/";ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;const [F,exceptions,austrian,gMeta,tMeta]=await Promise.all([json("frontend-de.json"),json("exceptions-de.json"),json("austrian-de.json"),json("models/apptor-g2p-de.json"),json("models/apptor-tiny-tts-at2.json")]);const [gb,tb]=await Promise.all([bytes("models/apptor-g2p-de.onnx"),bytes("models/apptor-tiny-tts-at2.onnx")]);const opts={executionProviders:["wasm"],graphOptimizationLevel:"all"};const g2p=new G2P(ort,await ort.InferenceSession.create(gb,opts),gMeta,exceptions,austrian);const v=new Voice(ort,await ort.InferenceSession.create(tb,opts),tMeta,makeFrontEnd(F,g2p));$("feedback").textContent="Sprachmodell bereit. Klangfilter wird geladen …";try{const vb=await bytes("models/apptor-vocos-de.int8.onnx");v.setVocos(await ort.InferenceSession.create(vb,opts));}catch(e){console.warn("Vocos nicht verfügbar",e);}engine=v;$("feedback").textContent=v.vocos?"TYPE-UP-Modellstimme bereit.":"Sprachmodell bereit (ohne Klangfilter).";return engine;})().catch(e=>{loading=null;throw e;});return loading;}
-function stop(){activeSources.forEach(s=>{try{s.stop()}catch{}});activeSources=[];}
-const runTypeupSpeech=async()=>{const textToRead=target().replace(/\\n/g,". ").trim();if(!textToRead)return;const btn=$("speak");btn.disabled=true;btn.textContent="⏳ Stimme lädt …";try{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();stop();const v=await init();const choice=$("voiceSelect").value;const voice=(choice.includes("Jonas")||choice.includes("Conrad"))?"M2":"F2";const accent=choice.startsWith("de-AT")?1.0:0.0;const speed=$("speechRate").value==="slow"?.82:$("speechRate").value==="normal"?1.0:.91;btn.textContent="⏳ Text wird gesprochen …";const audio=await v.speak(textToRead,{voice,accent,speed});if(!(audio instanceof Float32Array)||audio.length===0)throw new Error("Das Sprachmodell hat keine Audiodaten geliefert.");const buffer=ctx.createBuffer(1,audio.length,24000);buffer.copyToChannel(audio,0);const src=ctx.createBufferSource();src.buffer=buffer;src.connect(ctx.destination);src.start();activeSources.push(src);btn.textContent="▶ Erneut vorlesen";$("feedback").textContent="Vorlesestimme: "+(voice==="M2"?"Männerstimme":"Frauenstimme")+" · "+(accent?"österreichische Aussprache":"Hochdeutsch")+".";}catch(e){console.error(e);$("feedback").textContent="Die neue Sprachstimme konnte nicht geladen werden: "+e.message;btn.textContent="▶ Erneut versuchen";}finally{btn.disabled=false;}};
-const speakButton=$("speak");speakButton.addEventListener("click",()=>{runTypeupSpeech();});
+<script>
+(()=>{
+ const btn=document.getElementById("speak");
+ if(!btn)return;
+ btn.addEventListener("click",()=>{
+   const textToRead=typeof target==="function"?target().replace(/\\n/g,". ").trim():"";
+   if(!textToRead)return;
+   try{
+     btn.disabled=true;
+     btn.textContent="⏳ Vorlesen …";
+     const utterance=browserSpeak(textToRead,document.getElementById("voiceSelect").value,document.getElementById("speechRate").value);
+     utterance.onstart=()=>{document.getElementById("feedback").textContent="Die Vorlesestimme spricht jetzt.";};
+     utterance.onend=()=>{btn.disabled=false;btn.textContent="▶ Erneut vorlesen";};
+     utterance.onerror=(event)=>{btn.disabled=false;btn.textContent="▶ Erneut versuchen";document.getElementById("feedback").textContent="Android-Sprachausgabe: "+event.error;};
+   }catch(error){
+     btn.disabled=false;btn.textContent="▶ Erneut versuchen";
+     document.getElementById("feedback").textContent=error.message;
+   }
+ });
+})();
 </script>
 </body></html>
