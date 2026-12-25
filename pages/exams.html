@@ -1,164 +1,69 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EduVerse AI – Schularbeiten-Generator</title>
 <style>
-:root{--purple:#5b4bff;--purple-dark:#4536df;--ink:#20243a;--muted:#667085;--bg:#f4f6fb;--line:#e4e7ef;--green:#147d54}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-weight:800;font-size:1.2rem;color:var(--purple)}
-.topbar a{color:var(--purple);font-weight:700;text-decoration:none}
-.page{max-width:1180px;margin:28px auto;padding:0 18px}
-h1{margin:0 0 8px;font-size:2rem}
-.intro{color:var(--muted);margin:0 0 24px}
-.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 5px 22px rgba(28,35,70,.05)}
-.panel h2{font-size:1.2rem;margin:0 0 18px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{margin-bottom:14px}
-.field.full{grid-column:1/-1}
-label{display:block;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;border:1px solid #cfd4e2;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-.section-title{margin:24px 0 10px;font-size:1rem}
-.help{font-size:.9rem;color:var(--muted);margin:0 0 12px}
-.block-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.block{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;cursor:pointer}
-.block:hover{border-color:var(--purple);background:#faf9ff}
-.block input{width:auto;margin:4px 0 0;accent-color:var(--purple);transform:scale(1.12)}
-.block strong{display:block;font-size:.95rem}
-.block small{display:block;color:var(--muted);margin-top:3px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:var(--purple);color:white}
-.primary:hover{background:var(--purple-dark)}
-.secondary{background:#eeecff;color:var(--purple)}
-.preview{position:sticky;top:18px}
-.preview-paper{border:1px solid var(--line);border-radius:10px;padding:22px;min-height:300px;background:#fff}
-.preview-paper h3{text-align:center;margin:0 0 8px}
-.meta{font-size:.88rem;color:#475467;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}
-.task{margin:15px 0}
-.task h4{margin:0 0 5px}
-.task p{margin:4px 0}
-.empty{color:var(--muted);font-style:italic}
-.status{margin-top:12px;color:var(--green);font-weight:700;min-height:22px}
-.note{font-size:.85rem;color:var(--muted);margin-top:14px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.preview{position:static}}
-@media(max-width:560px){.fields,.block-list{grid-template-columns:1fr}.panel{padding:17px}.topbar{padding:13px 16px}h1{font-size:1.6rem}}
-</style>
-</head>
+:root{--purple:#5b4bff;--dark:#4536df;--ink:#20243a;--muted:#667085;--bg:#f4f6fb;--line:#e4e7ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:15px 24px;display:flex;justify-content:space-between;gap:12px}.brand{font-weight:800;color:var(--purple)}a{color:var(--purple)}
+.page{max-width:1180px;margin:28px auto;padding:0 18px}h1{margin:0 0 8px}.intro,.help,.note{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 5px 22px #1c23460d}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}label{display:block;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cfd4e2;border-radius:9px;padding:11px 12px;font:inherit}input[type=checkbox]{width:auto;accent-color:var(--purple)}textarea{min-height:90px}
+.block-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.block{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer}.block:hover{border-color:var(--purple);background:#faf9ff}.block strong,.block small{display:block}.block small{color:var(--muted);margin-top:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:#eeecff;color:var(--purple)}
+.preview{position:sticky;top:18px}.paper{border:1px solid var(--line);border-radius:10px;padding:22px;min-height:300px;background:#fff}.paper h3{text-align:center}.meta{font-size:.9rem;color:#475467;border-bottom:1px solid var(--line);padding-bottom:12px}.task{margin:16px 0}.status{margin-top:12px;color:#147d54;font-weight:700;min-height:22px}.note{font-size:.85rem;margin-top:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview{position:static}}@media(max-width:560px){.fields,.block-list{grid-template-columns:1fr}.panel{padding:17px}.page{padding:0 12px}}
+</style></head>
 <body>
-<header class="topbar">
-<div class="brand">EduVerse AI · Lehrerportal</div>
-<a href="teacher.html">← Zum Dashboard</a>
-</header>
-<main class="page">
-<h1>📄 Schularbeiten-Generator</h1>
-<p class="intro">Stelle eine Schularbeit aus einzelnen Aufgabenbausteinen zusammen und exportiere sie zur weiteren Bearbeitung in Word.</p>
-<div class="layout">
-<section class="panel">
-<h2>1. Rahmendaten</h2>
-<div class="fields">
+<header class="topbar"><div class="brand">EduVerse AI · Lehrerportal</div><a href="teacher.html">← Zum Dashboard</a></header>
+<main class="page"><h1>📄 Schularbeiten-Generator</h1><p class="intro">Stelle eine Schularbeit aus Aufgabenbausteinen und eigenen Bibliotheksaufgaben zusammen.</p>
+<div class="layout"><section class="panel">
+<h2>1. Rahmendaten</h2><div class="fields">
 <div class="field"><label for="subject">Fach</label><select id="subject"><option>Mathematik</option><option>Deutsch</option><option>Englisch</option><option>Sachunterricht</option></select></div>
 <div class="field"><label for="grade">Schulstufe</label><select id="grade"><option>5. Schulstufe</option><option>6. Schulstufe</option><option>7. Schulstufe</option><option>8. Schulstufe</option><option>9. Schulstufe</option></select></div>
-<div class="field"><label for="title">Titel der Schularbeit</label><input id="title" value="Schularbeit" placeholder="z. B. 1. Mathematik-Schularbeit"></div>
-<div class="field"><label for="duration">Arbeitszeit (Minuten)</label><input id="duration" type="number" min="1" value="50"></div>
-<div class="field"><label for="difficulty">Niveau</label><select id="difficulty"><option>Basis</option><option>Standard</option><option>Erweitert</option><option>Differenziert</option></select></div>
-<div class="field"><label for="totalPoints">Gesamtpunkte</label><input id="totalPoints" type="number" min="1" value="40"></div>
-</div>
-<h2 class="section-title">2. Aufgabenbausteine auswählen</h2>
-<p class="help">Setze Häkchen bei den Aufgaben, die in deiner Schularbeit vorkommen sollen.</p>
-<div class="block-list" id="blockList" aria-live="polite"></div></div>
-<h2 class="section-title">3. Eigene Aufgaben ergänzen</h2>
-<div class="field"><label for="customTasks">Eigene Aufgaben oder Hinweise</label><textarea id="customTasks" placeholder="Hier kannst du eigene Aufgabenstellungen eintragen. Jede neue Zeile wird als eigener Abschnitt übernommen."></textarea></div>
-<div class="field"><label><input id="includeSolutions" type="checkbox" style="width:auto;margin-right:8px">Zusätzliche Lösungsseite / Erwartungshorizont anfügen</label></div>
-<div class="actions">
-<button class="primary" id="previewBtn" type="button">Vorschau aktualisieren</button>
-<button class="secondary" id="wordBtn" type="button">⬇ Word-Dokument erstellen</button>
-</div>
-<p class="note">Hinweis: Dies ist die erste lokal ausführbare Generator-Version. Die Aufgabenbausteine werden als strukturierte Vorlage übernommen. Eine automatische KI-Erstellung und eine dauerhafte Speicherung folgen in späteren Ausbaustufen.</p>
-<div class="status" id="status" role="status" aria-live="polite"></div>
-</section>
-<section class="panel preview">
-<h2>Vorschau</h2>
-<div class="preview-paper" id="preview">
-<h3>Schularbeit</h3>
-<p class="meta">Fach: Mathematik · Schulstufe: 5. Schulstufe · Arbeitszeit: 50 Minuten</p>
-<p class="empty">Wähle links Aufgabenbausteine aus und klicke auf „Vorschau aktualisieren“.</p>
-</div>
-</section>
-</div>
-</main>
+<div class="field"><label for="title">Titel</label><input id="title" value="Schularbeit"></div><div class="field"><label for="duration">Arbeitszeit (Minuten)</label><input id="duration" type="number" min="1" value="50"></div>
+<div class="field"><label for="difficulty">Niveau</label><select id="difficulty"><option>Basis</option><option>Standard</option><option>Erweitert</option><option>Differenziert</option></select></div><div class="field"><label for="totalPoints">Gesamtpunkte</label><input id="totalPoints" type="number" min="1" value="40"></div></div>
+<h2>2. Aufgabenbausteine auswählen</h2><p class="help">Die Auswahl passt sich dem Fach an. Gespeicherte Bibliotheksaufgaben erscheinen ebenfalls.</p><div class="block-list" id="blockList"></div>
+<h2>3. Eigene Aufgaben ergänzen</h2><div class="field"><label for="customTasks">Eigene Aufgaben (eine pro Zeile)</label><textarea id="customTasks" placeholder="Aufgabenstellung hier eingeben …"></textarea></div>
+<div class="field"><label><input id="includeSolutions" type="checkbox"> Lösungs-/Erwartungshorizont-Seite anfügen</label></div>
+<div class="actions"><button class="primary" id="previewBtn" type="button">Vorschau aktualisieren</button><button class="secondary" id="wordBtn" type="button">⬇ Word-Dokument erstellen</button></div>
+<p class="note">Die Aufgaben aus der Bibliothek werden auf demselben Gerät und Browser über den lokalen Browserspeicher geteilt. KI-Aufgabenerstellung und Cloud-Synchronisierung sind noch nicht angebunden.</p><div class="status" id="status" role="status" aria-live="polite"></div>
+</section><section class="panel preview"><h2>Vorschau</h2><div class="paper" id="preview"><h3>Schularbeit</h3><p class="meta">Wähle links Aufgabenbausteine und aktualisiere die Vorschau.</p></div></section></div></main>
 <script>
-const taskCatalog = {
- Mathematik: [
-  ["Zahlen und Grundrechenarten","Zahlen darstellen, ordnen und berechnen",5],
-  ["Schriftliches Rechnen","Rechenverfahren sicher anwenden",10],
-  ["Sachaufgaben","Angaben entnehmen, rechnen und Antwort formulieren",10],
-  ["Geometrie","Figuren, Umfang, Fläche oder Körper bearbeiten",5],
-  ["Größen und Maße","Einheiten umwandeln und mit Größen rechnen",5],
-  ["Knobel- und Transferaufgabe","Strategien anwenden und Lösungsweg begründen",5]
- ],
- Deutsch: [
-  ["Lesen und Textverständnis","Informationen finden und Fragen beantworten",10],
-  ["Rechtschreibung","Wörter und Sätze richtig schreiben",10],
-  ["Grammatik und Sprachbetrachtung","Wortarten, Satzglieder oder Zeiten bearbeiten",10],
-  ["Wortschatz und Ausdruck","Wörter passend verwenden und erklären",5],
-  ["Textproduktion","Einen zusammenhängenden Text verfassen",10],
-  ["Überarbeiten und Fehler finden","Texte prüfen und verbessern",5]
- ],
- Englisch: [
-  ["Vocabulary","Wortschatz verstehen und anwenden",10],
-  ["Grammar","Grammatikalische Strukturen anwenden",10],
-  ["Reading","Einen Text lesen und Fragen beantworten",10],
-  ["Writing","Einen kurzen Text verfassen",10],
-  ["Language in context","Passende Ausdrücke in Situationen einsetzen",5],
-  ["Listening-Aufgabe (Vorlage)","Hörverstehen; Lehrkraft ergänzt Audioquelle",5]
- ],
- Sachunterricht: [
-  ["Grundwissen","Begriffe und Sachwissen wiedergeben",5],
-  ["Zusammenhänge erklären","Ursachen und Folgen beschreiben",10],
-  ["Material auswerten","Bild, Tabelle oder Schaubild lesen",10],
-  ["Beobachten und beschreiben","Sachverhalte genau darstellen",5],
-  ["Anwendung im Alltag","Wissen auf Alltagssituationen übertragen",5],
-  ["Transferfrage","Eigene Erklärung oder begründete Vermutung formulieren",5]
- ]
+const $=id=>document.getElementById(id);
+const catalog={
+Mathematik:[["Zahlen und Grundrechenarten","Zahlen darstellen, ordnen und berechnen",5],["Schriftliches Rechnen","Rechenverfahren sicher anwenden",10],["Sachaufgaben","Angaben entnehmen, rechnen und Antwort formulieren",10],["Geometrie","Figuren, Umfang, Fläche oder Körper bearbeiten",5],["Größen und Maße","Einheiten umwandeln und mit Größen rechnen",5],["Knobel- und Transferaufgabe","Strategien anwenden und begründen",5]],
+Deutsch:[["Lesen und Textverständnis","Informationen finden und Fragen beantworten",10],["Rechtschreibung","Wörter und Sätze richtig schreiben",10],["Grammatik","Wortarten, Satzglieder oder Zeiten bearbeiten",10],["Wortschatz und Ausdruck","Wörter passend verwenden und erklären",5],["Textproduktion","Einen zusammenhängenden Text verfassen",10],["Texte überarbeiten","Fehler erkennen und verbessern",5]],
+Englisch:[["Vocabulary","Wortschatz verstehen und anwenden",10],["Grammar","Grammatikalische Strukturen anwenden",10],["Reading","Text lesen und Fragen beantworten",10],["Writing","Einen kurzen Text verfassen",10],["Language in context","Ausdrücke passend einsetzen",5],["Listening-Vorlage","Hörverstehen; Audioquelle ergänzt die Lehrkraft",5]],
+Sachunterricht:[["Grundwissen","Begriffe und Sachwissen wiedergeben",5],["Zusammenhänge erklären","Ursachen und Folgen beschreiben",10],["Material auswerten","Bild, Tabelle oder Schaubild lesen",10],["Beobachten und beschreiben","Sachverhalte genau darstellen",5],["Anwendung im Alltag","Wissen übertragen",5],["Transferfrage","Eigene Erklärung begründen",5]]
 };
-function renderTaskBlocks(){
- const subject=$('subject').value;
- const tasks=taskCatalog[subject]||taskCatalog.Mathematik;
- $('blockList').innerHTML=tasks.map((t,i)=>'<label class="block"><input type="checkbox" class="task-check" value="'+escapeHtml(t[0])+'" data-points="'+t[2]+'"><span><strong>'+escapeHtml(t[0])+'</strong><small>'+escapeHtml(t[1])+' · '+t[2]+' P.</small></span></label>').join('');
- $('status').textContent='Aufgabenbausteine für '+subject+' geladen.';
-}
-const $ = id => document.getElementById(id);
-function getData(){
- const selected=[...document.querySelectorAll('.task-check:checked')].map((el,i)=>({title:el.value,points:Number(el.dataset.points)||0,number:i+1}));
- const custom=$('customTasks').value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map((title,i)=>({title,points:0,number:selected.length+i+1,custom:true}));
- return {subject:$('subject').value,grade:$('grade').value,title:$('title').value.trim()||'Schularbeit',duration:$('duration').value||'50',difficulty:$('difficulty').value,totalPoints:$('totalPoints').value||'40',tasks:[...selected,...custom],solutions:$('includeSolutions').checked};
-}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderPreview(){
- const d=getData();
- const tasks=d.tasks.length?d.tasks.map(t=>'<div class="task"><h4>'+t.number+'. '+escapeHtml(t.title)+(t.points?' ('+t.points+' Punkte)':'')+'</h4><p>Aufgabenstellung: ______________________________________________</p><p>____________________________________________________________</p></div>').join(''):'<p class="empty">Noch keine Aufgabenbausteine ausgewählt.</p>';
- $('preview').innerHTML='<h3>'+escapeHtml(d.title)+'</h3><p class="meta">Fach: '+escapeHtml(d.subject)+' · Schulstufe: '+escapeHtml(d.grade)+' · Arbeitszeit: '+escapeHtml(d.duration)+' Minuten · Niveau: '+escapeHtml(d.difficulty)+'</p><p>Name: ______________________________ &nbsp; Datum: ______________</p><p>Erreichbare Punkte: '+escapeHtml(d.totalPoints)+'</p>'+tasks+(d.solutions?'<hr><h3>Erwartungshorizont / Lösungen</h3><p>Hier ergänzt die Lehrkraft die Musterlösungen und Bewertungshinweise.</p>':'');
- $('status').textContent='Vorschau wurde aktualisiert.';
+function readLibrary(){try{return JSON.parse(localStorage.getItem('eduverseTaskLibrary')||'[]')}catch(e){return []}}
+function renderBlocks(){
+ const subject=$('subject').value, base=catalog[subject]||[];
+ const saved=readLibrary().filter(t=>t.subject===subject);
+ const baseHtml=base.map(t=>'<label class="block"><input type="checkbox" class="task-check" value="'+escapeHtml(t[0])+'" data-points="'+t[2]+'"><span><strong>'+escapeHtml(t[0])+'</strong><small>'+escapeHtml(t[1])+' · '+t[2]+' P.</small></span></label>').join('');
+ const savedHtml=saved.map(t=>'<label class="block"><input type="checkbox" class="task-check" value="'+escapeHtml(t.title)+'" data-points="'+Number(t.points||0)+'"><span><strong>📚 '+escapeHtml(t.title)+'</strong><small>'+escapeHtml(t.topic||'Eigene Bibliotheksaufgabe')+' · '+escapeHtml(t.level)+' · '+Number(t.points||0)+' P.</small></span></label>').join('');
+ $('blockList').innerHTML=baseHtml+savedHtml;
+ if(saved.length)$('status').textContent=saved.length+' gespeicherte Bibliotheksaufgabe(n) geladen.';
 }
-function makeWord(){
- const d=getData();
- if(!d.tasks.length){$('status').textContent='Bitte wähle mindestens einen Aufgabenbaustein aus oder trage eigene Aufgaben ein.';return;}
- const tasks=d.tasks.map(t=>'<h2>'+t.number+'. '+escapeHtml(t.title)+(t.points?' ('+t.points+' Punkte)':'')+'</h2><p>Aufgabenstellung: __________________________________________________________</p><p>________________________________________________________________________</p><p>________________________________________________________________________</p>').join('');
- const solution=d.solutions?'<br clear="all" style="page-break-before:always"><h1>Erwartungshorizont / Lösungen</h1><p>Musterlösungen und Bewertungshinweise hier ergänzen.</p>':'';
- const html='<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;font-size:12pt;line-height:1.5}h1{text-align:center;font-size:18pt}h2{font-size:14pt;margin-top:22pt}.meta{border-bottom:1px solid #888;padding-bottom:10pt}p{margin:8pt 0}</style></head><body><h1>'+escapeHtml(d.title)+'</h1><p class="meta"><b>Fach:</b> '+escapeHtml(d.subject)+' &nbsp; <b>Schulstufe:</b> '+escapeHtml(d.grade)+' &nbsp; <b>Arbeitszeit:</b> '+escapeHtml(d.duration)+' Minuten<br><b>Niveau:</b> '+escapeHtml(d.difficulty)+' &nbsp; <b>Gesamtpunkte:</b> '+escapeHtml(d.totalPoints)+'</p><p><b>Name:</b> __________________________________ &nbsp; <b>Datum:</b> ______________</p>'+tasks+solution+'</body></html>';
- const blob=new Blob(['\ufeff',html],{type:'application/msword'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(d.title.replace(/[^a-z0-9äöüß_-]+/gi,'_')||'Schularbeit')+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- $('status').textContent='Word-kompatibles Dokument wurde erstellt. Du kannst es in Word öffnen und bearbeiten.';
+function getData(){
+ const tasks=[...document.querySelectorAll('.task-check:checked')].map((e,i)=>({title:e.value,points:Number(e.dataset.points)||0,number:i+1}));
+ const own=$('customTasks').value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map((title,i)=>({title,points:0,number:tasks.length+i+1}));
+ return {subject:$('subject').value,grade:$('grade').value,title:$('title').value.trim()||'Schularbeit',duration:$('duration').value||'50',difficulty:$('difficulty').value,totalPoints:$('totalPoints').value||'40',tasks:[...tasks,...own],solutions:$('includeSolutions').checked};
 }
-renderTaskBlocks();\n$('subject').addEventListener('change',renderTaskBlocks);\n$('previewBtn').addEventListener('click',renderPreview);
-$('wordBtn').addEventListener('click',makeWord);
-document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',()=>{$('status').textContent='Änderung übernommen. Vorschau bei Bedarf aktualisieren.';}));
-</script>
-</body>
-</html>
+function preview(){
+ const d=getData();const items=d.tasks.map(t=>'<div class="task"><b>'+t.number+'. '+escapeHtml(t.title)+(t.points?' ('+t.points+' P.)':'')+'</b><p>Aufgabenstellung: ______________________________________________</p><p>____________________________________________________________</p></div>').join('');
+ $('preview').innerHTML='<h3>'+escapeHtml(d.title)+'</h3><p class="meta">Fach: '+escapeHtml(d.subject)+' · '+escapeHtml(d.grade)+' · '+escapeHtml(d.duration)+' Minuten · Niveau: '+escapeHtml(d.difficulty)+'</p><p>Name: __________________________ Datum: ______________</p><p>Gesamtpunkte: '+escapeHtml(d.totalPoints)+'</p>'+(items||'<p>Noch keine Aufgaben ausgewählt.</p>')+(d.solutions?'<hr><h3>Erwartungshorizont / Lösungen</h3><p>Musterlösungen hier ergänzen.</p>':'');
+ $('status').textContent='Vorschau aktualisiert.';
+}
+function exportWord(){
+ const d=getData();if(!d.tasks.length){$('status').textContent='Wähle zuerst Aufgaben aus oder trage eigene Aufgaben ein.';return;}
+ const tasks=d.tasks.map(t=>'<h2>'+t.number+'. '+escapeHtml(t.title)+(t.points?' ('+t.points+' Punkte)':'')+'</h2><p>Aufgabenstellung: ________________________________________________________</p><p>______________________________________________________________________</p><p>______________________________________________________________________</p>').join('');
+ const sol=d.solutions?'<br clear="all" style="page-break-before:always"><h1>Erwartungshorizont / Lösungen</h1><p>Musterlösungen und Bewertungshinweise hier ergänzen.</p>':'';
+ const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:12pt;line-height:1.5}h1{text-align:center}h2{font-size:14pt;margin-top:22pt}.meta{border-bottom:1px solid #888;padding-bottom:10pt}</style></head><body><h1>'+escapeHtml(d.title)+'</h1><p class="meta"><b>Fach:</b> '+escapeHtml(d.subject)+' &nbsp; <b>Schulstufe:</b> '+escapeHtml(d.grade)+' &nbsp; <b>Arbeitszeit:</b> '+escapeHtml(d.duration)+' Minuten<br><b>Niveau:</b> '+escapeHtml(d.difficulty)+' &nbsp; <b>Gesamtpunkte:</b> '+escapeHtml(d.totalPoints)+'</p><p><b>Name:</b> ______________________________ &nbsp; <b>Datum:</b> _____________</p>'+tasks+sol+'</body></html>';
+ const url=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword'}));const a=document.createElement('a');a.href=url;a.download=(d.title.replace(/[^a-z0-9äöüß_-]+/gi,'_')||'Schularbeit')+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);$('status').textContent='Word-kompatibles Dokument erstellt.';
+}
+$('subject').addEventListener('change',renderBlocks);$('previewBtn').addEventListener('click',preview);$('wordBtn').addEventListener('click',exportWord);window.addEventListener('storage',e=>{if(e.key==='eduverseTaskLibrary')renderBlocks()});renderBlocks();
+</script></body></html>
