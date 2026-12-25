@@ -1,158 +1,35 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Aufgabenbibliothek | EduVerse AI</title>
-
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Aufgabenbibliothek | EduVerse AI</title>
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+:root{--p:#5b4bff;--ink:#20243a;--muted:#667085;--line:#e4e7ef}*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}.top{background:white;padding:15px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.top a{color:var(--p);font-weight:bold}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}h1{color:var(--p);margin-bottom:5px}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}.panel,.task{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px #20243a0a}.field{margin:0 0 13px}label{display:block;font-weight:bold;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cfd4e2;border-radius:9px;font:inherit}textarea{min-height:110px;resize:vertical}button,.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--p);color:white;font-weight:bold;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}.secondary{background:#eeecff;color:var(--p)}.danger{background:#fff0f0;color:#a52a2a}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tasks{display:grid;gap:12px}.task h3{margin:0 0 7px}.meta{font-size:.9rem;color:var(--muted);margin:0 0 8px}.task p{margin:8px 0;white-space:pre-wrap}.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{color:#147d54;font-weight:bold;min-height:24px;margin-top:10px}.empty{padding:24px;text-align:center;background:white;border-radius:12px;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:0 12px}.panel{padding:17px}}
+</style></head><body><header class="top"><b>EduVerse AI · Aufgabenbibliothek</b><a href="teacher.html">← Lehrer-Dashboard</a></header>
+<main class="wrap"><h1>📚 Aufgabenbibliothek</h1><p class="muted">Lege eigene Aufgaben an, filtere sie und übernimm sie anschließend im Schularbeiten-Generator.</p>
+<div class="layout"><section class="panel"><h2 id="formHeading">Aufgabe speichern</h2><form id="taskForm">
+<div class="field"><label for="subject">Fach</label><select id="subject" required><option>Mathematik</option><option>Deutsch</option><option>Englisch</option><option>Sachunterricht</option></select></div>
+<div class="field"><label for="grade">Schulstufe</label><select id="grade"><option>Primarbereich</option><option>5. Schulstufe</option><option>6. Schulstufe</option><option>7. Schulstufe</option><option>8. Schulstufe</option><option>9. Schulstufe</option></select></div>
+<div class="field"><label for="topic">Thema</label><input id="topic" required placeholder="z. B. Bruchrechnen"></div>
+<div class="field"><label for="title">Aufgabentitel</label><input id="title" required placeholder="z. B. Brüche kürzen"></div>
+<div class="field"><label for="level">Schwierigkeitsstufe</label><select id="level"><option>Basis</option><option>Standard</option><option>Plus</option></select></div>
+<div class="field"><label for="points">Punkte</label><input id="points" type="number" min="0" value="5"></div>
+<div class="field"><label for="prompt">Aufgabenstellung</label><textarea id="prompt" required placeholder="Formuliere hier die vollständige Aufgabenstellung."></textarea></div>
+<div class="field"><label for="solution">Lösung / Erwartungshorizont</label><textarea id="solution" placeholder="Musterlösung oder Bewertungshinweise (optional)."></textarea></div>
+<div class="task-actions"><button type="submit" id="saveBtn">Aufgabe speichern</button><button type="button" class="secondary" id="resetBtn">Leeren</button></div>
+</form><p class="status" id="status" role="status" aria-live="polite"></p></section>
+<section><div class="panel"><h2>Gespeicherte Aufgaben</h2><div class="filters"><input id="search" placeholder="Suche nach Titel oder Thema"><select id="filterSubject"><option value="">Alle Fächer</option><option>Mathematik</option><option>Deutsch</option><option>Englisch</option><option>Sachunterricht</option></select><select id="filterLevel"><option value="">Alle Niveaus</option><option>Basis</option><option>Standard</option><option>Plus</option></select><select id="filterGrade"><option value="">Alle Schulstufen</option><option>Primarbereich</option><option>5. Schulstufe</option><option>6. Schulstufe</option><option>7. Schulstufe</option><option>8. Schulstufe</option><option>9. Schulstufe</option></select></div><p class="muted" id="count"></p></div><div class="tasks" id="tasks" style="margin-top:12px"></div></section></div></main>
+<script>
+const $=id=>document.getElementById(id);const KEY='eduverseTaskLibrary';let editingId=null;
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function write(items){localStorage.setItem(KEY,JSON.stringify(items))}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clearForm(){editingId=null;$('taskForm').reset();$('points').value=5;$('formHeading').textContent='Aufgabe speichern';$('saveBtn').textContent='Aufgabe speichern'}
+function render(){
+ const q=$('search').value.toLowerCase(),sub=$('filterSubject').value,lvl=$('filterLevel').value,gr=$('filterGrade').value;
+ const all=read();const filtered=all.filter(t=>(!q||(t.title+' '+t.topic+' '+t.prompt).toLowerCase().includes(q))&&(!sub||t.subject===sub)&&(!lvl||t.level===lvl)&&(!gr||t.grade===gr));
+ $('count').textContent=filtered.length+' von '+all.length+' Aufgaben';
+ $('tasks').innerHTML=filtered.length?filtered.map(t=>'<article class="task"><h3>'+safe(t.title)+'</h3><p class="meta">'+safe(t.subject)+' · '+safe(t.grade)+' · '+safe(t.topic)+' · '+safe(t.level)+' · '+Number(t.points||0)+' Punkte</p><p><b>Aufgabe:</b> '+safe(t.prompt)+'</p>'+(t.solution?'<p><b>Lösung:</b> '+safe(t.solution)+'</p>':'')+'<div class="task-actions"><button type="button" class="secondary" data-edit="'+safe(t.id)+'">Bearbeiten</button><button type="button" class="danger" data-delete="'+safe(t.id)+'">Löschen</button></div></article>').join(''):'<div class="empty">Noch keine passenden Aufgaben vorhanden. Erstelle links deine erste Aufgabe.</div>';
 }
-
-body{
-background:#f5f7fb;
-padding:40px;
-}
-
-.container{
-max-width:1200px;
-margin:auto;
-}
-
-h1{
-color:#5b4bff;
-margin-bottom:30px;
-}
-
-.search-box{
-margin-bottom:30px;
-}
-
-.search-box input{
-width:100%;
-padding:15px;
-border:1px solid #ddd;
-border-radius:12px;
-font-size:16px;
-}
-
-.filters{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:15px;
-margin-bottom:30px;
-}
-
-.filters select{
-padding:12px;
-border:1px solid #ddd;
-border-radius:10px;
-}
-
-.card-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:20px;
-}
-
-.card{
-background:white;
-padding:25px;
-border-radius:20px;
-box-shadow:0 5px 20px rgba(0,0,0,.08);
-}
-
-.card h3{
-margin-bottom:10px;
-color:#5b4bff;
-}
-
-.card p{
-margin-bottom:8px;
-color:#555;
-}
-
-.button{
-display:inline-block;
-margin-top:15px;
-padding:10px 20px;
-background:#5b4bff;
-color:white;
-text-decoration:none;
-border-radius:10px;
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<h1>📚 Aufgabenbibliothek</h1>
-
-<div class="search-box">
-<input type="text" placeholder="Aufgaben suchen...">
-</div>
-
-<div class="filters">
-
-<select>
-<option>Alle Fächer</option>
-<option>Mathematik</option>
-<option>Deutsch</option>
-<option>Englisch</option>
-</select>
-
-<select>
-<option>Alle Themen</option>
-<option>Bruchrechnen</option>
-<option>Prozentrechnung</option>
-<option>Gleichungen</option>
-<option>Geometrie</option>
-</select>
-
-<select>
-<option>Alle Schwierigkeitsstufen</option>
-<option>Leicht</option>
-<option>Mittel</option>
-<option>Schwer</option>
-</select>
-
-</div>
-
-<div class="card-grid">
-
-<div class="card">
-<h3>Prozentrechnung</h3>
-<p>Schwierigkeit: Mittel</p>
-<p>Punkte: 4</p>
-<a href="#" class="button">Bearbeiten</a>
-</div>
-
-<div class="card">
-<h3>Bruchrechnen</h3>
-<p>Schwierigkeit: Leicht</p>
-<p>Punkte: 3</p>
-<a href="#" class="button">Bearbeiten</a>
-</div>
-
-<div class="card">
-<h3>Gleichungen</h3>
-<p>Schwierigkeit: Schwer</p>
-<p>Punkte: 6</p>
-<a href="#" class="button">Bearbeiten</a>
-</div>
-
-</div>
-
-</div>
-
-</body>
-</html>
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const items=read();const item={id:editingId||('task-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),subject:$('subject').value,grade:$('grade').value,topic:$('topic').value.trim(),title:$('title').value.trim(),level:$('level').value,points:Number($('points').value)||0,prompt:$('prompt').value.trim(),solution:$('solution').value.trim()};if(editingId){const i=items.findIndex(t=>t.id===editingId);if(i>=0)items[i]=item}else items.unshift(item);write(items);clearForm();render();$('status').textContent='Aufgabe wurde lokal gespeichert.';});
+$('resetBtn').addEventListener('click',()=>{clearForm();$('status').textContent='Formular geleert.'});
+$('tasks').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const t=read().find(x=>x.id===edit.dataset.edit);if(!t)return;editingId=t.id;['subject','grade','topic','title','level','points','prompt','solution'].forEach(k=>$(k).value=t[k]??'');$('formHeading').textContent='Aufgabe bearbeiten';$('saveBtn').textContent='Änderungen speichern';window.scrollTo({top:0,behavior:'smooth'});}if(del){if(!confirm('Diese Aufgabe wirklich löschen?'))return;write(read().filter(t=>t.id!==del.dataset.delete));render();$('status').textContent='Aufgabe gelöscht.';}});
+['search','filterSubject','filterLevel','filterGrade'].forEach(id=>$(id).addEventListener('input',render));window.addEventListener('storage',e=>{if(e.key===KEY)render()});render();
+</script></body></html>
