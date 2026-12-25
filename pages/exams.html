@@ -62,7 +62,7 @@ button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:70
 <section class="panel">
 <h2>1. Rahmendaten</h2>
 <div class="fields">
-<div class="field"><label for="subject">Fach</label><select id="subject"><option>Mathematik</option><option>Deutsch</option><option>Englisch</option><option> Sachunterricht</option></select></div>
+<div class="field"><label for="subject">Fach</label><select id="subject"><option>Mathematik</option><option>Deutsch</option><option>Englisch</option><option>Sachunterricht</option></select></div>
 <div class="field"><label for="grade">Schulstufe</label><select id="grade"><option>5. Schulstufe</option><option>6. Schulstufe</option><option>7. Schulstufe</option><option>8. Schulstufe</option><option>9. Schulstufe</option></select></div>
 <div class="field"><label for="title">Titel der Schularbeit</label><input id="title" value="Schularbeit" placeholder="z. B. 1. Mathematik-Schularbeit"></div>
 <div class="field"><label for="duration">Arbeitszeit (Minuten)</label><input id="duration" type="number" min="1" value="50"></div>
@@ -71,14 +71,7 @@ button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:70
 </div>
 <h2 class="section-title">2. Aufgabenbausteine auswählen</h2>
 <p class="help">Setze Häkchen bei den Aufgaben, die in deiner Schularbeit vorkommen sollen.</p>
-<div class="block-list" id="blockList">
-<label class="block"><input type="checkbox" class="task-check" value="Grundwissen und Begriffe" data-points="5"><span><strong>Grundwissen und Begriffe</strong><small>Wissen wiedergeben und Fachbegriffe erklären · 5 P.</small></span></label>
-<label class="block"><input type="checkbox" class="task-check" value="Rechen- und Übungsaufgaben" data-points="10"><span><strong>Rechen- und Übungsaufgaben</strong><small>Mehrere kurze Aufgaben bearbeiten · 10 P.</small></span></label>
-<label class="block"><input type="checkbox" class="task-check" value="Anwendungsaufgaben" data-points="10"><span><strong>Anwendungsaufgaben</strong><small>Wissen auf neue Situationen übertragen · 10 P.</small></span></label>
-<label class="block"><input type="checkbox" class="task-check" value="Textaufgabe" data-points="5"><span><strong>Textaufgabe</strong><small>Informationen entnehmen und Lösungsweg zeigen · 5 P.</small></span></label>
-<label class="block"><input type="checkbox" class="task-check" value="Fehler finden und verbessern" data-points="5"><span><strong>Fehler finden und verbessern</strong><small>Fehler erkennen und richtigstellen · 5 P.</small></span></label>
-<label class="block"><input type="checkbox" class="task-check" value="Transfer und Knobelaufgabe" data-points="5"><span><strong>Transfer und Knobelaufgabe</strong><small>Selbstständig überlegen und begründen · 5 P.</small></span></label>
-</div>
+<div class="block-list" id="blockList" aria-live="polite"></div></div>
 <h2 class="section-title">3. Eigene Aufgaben ergänzen</h2>
 <div class="field"><label for="customTasks">Eigene Aufgaben oder Hinweise</label><textarea id="customTasks" placeholder="Hier kannst du eigene Aufgabenstellungen eintragen. Jede neue Zeile wird als eigener Abschnitt übernommen."></textarea></div>
 <div class="field"><label><input id="includeSolutions" type="checkbox" style="width:auto;margin-right:8px">Zusätzliche Lösungsseite / Erwartungshorizont anfügen</label></div>
@@ -100,6 +93,46 @@ button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:70
 </div>
 </main>
 <script>
+const taskCatalog = {
+ Mathematik: [
+  ["Zahlen und Grundrechenarten","Zahlen darstellen, ordnen und berechnen",5],
+  ["Schriftliches Rechnen","Rechenverfahren sicher anwenden",10],
+  ["Sachaufgaben","Angaben entnehmen, rechnen und Antwort formulieren",10],
+  ["Geometrie","Figuren, Umfang, Fläche oder Körper bearbeiten",5],
+  ["Größen und Maße","Einheiten umwandeln und mit Größen rechnen",5],
+  ["Knobel- und Transferaufgabe","Strategien anwenden und Lösungsweg begründen",5]
+ ],
+ Deutsch: [
+  ["Lesen und Textverständnis","Informationen finden und Fragen beantworten",10],
+  ["Rechtschreibung","Wörter und Sätze richtig schreiben",10],
+  ["Grammatik und Sprachbetrachtung","Wortarten, Satzglieder oder Zeiten bearbeiten",10],
+  ["Wortschatz und Ausdruck","Wörter passend verwenden und erklären",5],
+  ["Textproduktion","Einen zusammenhängenden Text verfassen",10],
+  ["Überarbeiten und Fehler finden","Texte prüfen und verbessern",5]
+ ],
+ Englisch: [
+  ["Vocabulary","Wortschatz verstehen und anwenden",10],
+  ["Grammar","Grammatikalische Strukturen anwenden",10],
+  ["Reading","Einen Text lesen und Fragen beantworten",10],
+  ["Writing","Einen kurzen Text verfassen",10],
+  ["Language in context","Passende Ausdrücke in Situationen einsetzen",5],
+  ["Listening-Aufgabe (Vorlage)","Hörverstehen; Lehrkraft ergänzt Audioquelle",5]
+ ],
+ Sachunterricht: [
+  ["Grundwissen","Begriffe und Sachwissen wiedergeben",5],
+  ["Zusammenhänge erklären","Ursachen und Folgen beschreiben",10],
+  ["Material auswerten","Bild, Tabelle oder Schaubild lesen",10],
+  ["Beobachten und beschreiben","Sachverhalte genau darstellen",5],
+  ["Anwendung im Alltag","Wissen auf Alltagssituationen übertragen",5],
+  ["Transferfrage","Eigene Erklärung oder begründete Vermutung formulieren",5]
+ ]
+};
+function renderTaskBlocks(){
+ const subject=$('subject').value;
+ const tasks=taskCatalog[subject]||taskCatalog.Mathematik;
+ $('blockList').innerHTML=tasks.map((t,i)=>'<label class="block"><input type="checkbox" class="task-check" value="'+escapeHtml(t[0])+'" data-points="'+t[2]+'"><span><strong>'+escapeHtml(t[0])+'</strong><small>'+escapeHtml(t[1])+' · '+t[2]+' P.</small></span></label>').join('');
+ $('status').textContent='Aufgabenbausteine für '+subject+' geladen.';
+}
 const $ = id => document.getElementById(id);
 function getData(){
  const selected=[...document.querySelectorAll('.task-check:checked')].map((el,i)=>({title:el.value,points:Number(el.dataset.points)||0,number:i+1}));
@@ -123,7 +156,7 @@ function makeWord(){
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(d.title.replace(/[^a-z0-9äöüß_-]+/gi,'_')||'Schularbeit')+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  $('status').textContent='Word-kompatibles Dokument wurde erstellt. Du kannst es in Word öffnen und bearbeiten.';
 }
-$('previewBtn').addEventListener('click',renderPreview);
+renderTaskBlocks();\n$('subject').addEventListener('change',renderTaskBlocks);\n$('previewBtn').addEventListener('click',renderPreview);
 $('wordBtn').addEventListener('click',makeWord);
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',()=>{$('status').textContent='Änderung übernommen. Vorschau bei Bedarf aktualisieren.';}));
 </script>
