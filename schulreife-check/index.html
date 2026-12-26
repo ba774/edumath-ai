@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf4f2">
+<title>Schulstart-Entdeckerwelt | EduVerse</title>
+<style>
+:root{--ink:#243b43;--muted:#60767b;--teal:#5c9290;--mint:#e8f3ef;--blue:#eaf1fa;--lilac:#f1edf8;--pink:#faeef1;--paper:#fff;--line:#dce8e5;--shadow:0 12px 34px rgba(44,79,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:#f7faf9;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#d9eee8,#e7eafa);display:grid;place-items:center;font-size:25px}.brand strong{display:block;font-size:18px}.brand small{color:var(--muted)}.mode{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:var(--ink)}.hero{background:linear-gradient(125deg,#e7f2ef,#edf0fa 65%,#f7eef5);border:1px solid #e1ece9;border-radius:28px;padding:clamp(22px,5vw,46px);display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#547e7d}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 12px;max-width:650px}.hero p{color:#4d666b;max-width:600px;margin:0 0 22px}.hero-art{min-height:180px;display:grid;place-items:center}.orbit{width:190px;height:190px;border-radius:50%;background:#ffffffa8;border:1px solid #dce8e5;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;border:1px dashed #9abbb4;inset:18px}.orbit:after{inset:38px;border-style:solid;opacity:.5}.creature{z-index:1;width:90px;height:90px;border-radius:38% 42% 45% 40%;background:#74aaa5;display:grid;place-items:center;color:white;font-size:38px;box-shadow:inset -8px -8px 0 #0000000c,0 8px 20px #5c929033}.btn{border:0;border-radius:14px;background:#527f7d;color:white;padding:13px 18px;font-weight:750}.btn.secondary{background:#fff;color:#365b5b;border:1px solid var(--line)}.tabs{display:flex;gap:8px;margin:24px 0 16px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:#52686c;border-radius:999px;padding:11px 18px;font-weight:750}.tab[aria-selected=true]{background:#527f7d;color:white;border-color:#527f7d}.panel{display:none}.panel.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:24px 0 14px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}.world{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}.world .symbol{font-size:34px}.world h3{margin:10px 0 3px}.world p{margin:0;color:var(--muted);font-size:14px}.world.cognitive{background:var(--blue)}.world.language{background:var(--lilac)}.world.physical{background:var(--mint)}.world.social{background:var(--pink)}.muted{color:var(--muted)}.note{border-left:4px solid #8bb5aa;background:#f0f7f4;padding:14px 16px;border-radius:0 14px 14px 0;color:#48635e;margin-top:18px}.game{max-width:650px;margin:12px auto}.game-target{background:#edf4f2;border-radius:18px;padding:20px;text-align:center}.target-shape{width:66px;height:66px;border-radius:50%;background:#5b9ed0;margin:12px auto}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.choice{min-height:100px;border:2px solid var(--line);background:white;border-radius:18px;display:grid;place-items:center}.choice:hover,.choice:focus-visible{outline:3px solid #a7ccc1;outline-offset:2px}.shape{width:46px;height:46px;display:block}.circle{border-radius:50%;background:#5b9ed0}.redcircle{border-radius:50%;background:#e58a91}.triangle{width:0;height:0;border-left:25px solid transparent;border-right:25px solid transparent;border-bottom:46px solid #d6ad66}.square{background:#80a88c}.feedback{min-height:48px;text-align:center;font-weight:750;color:#416d62}.parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.domain-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.domain-row:last-child{border:0}.pill{font-size:12px;border-radius:999px;background:#edf4f1;padding:5px 9px;color:#52756b;font-weight:700}.select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}.footer{margin:34px 0 8px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.small{font-size:13px;color:var(--muted)}.neutral{filter:saturate(.35)}.neutral .hero{background:#f0f2f1}.neutral .creature{background:#899493}.neutral .world{background:#f3f5f4}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:130px}.orbit{width:140px;height:140px}.creature{width:70px;height:70px}.grid{grid-template-columns:repeat(2,1fr)}.parent-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.shell{padding:14px}.footer{flex-direction:column}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.choices{gap:7px}.choice{min-height:82px}}
+@media(prefers-reduced-motion:no-preference){.btn,.tab,.choice{transition:transform .15s ease,background .15s ease}.btn:hover,.choice:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div class="shell" id="app">
+<header class="top">
+ <div class="brand"><div class="mark" aria-hidden="true">✦</div><div><strong>EduVerse · Schulstart</strong><small>Schulreife-Check Österreich – Übungswelt</small></div></div>
+ <button class="mode" id="modeBtn" type="button" aria-pressed="false">Darstellung: Funkenherz</button>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Gemeinsam entdecken · in Ruhe wachsen</div><h1>Ein guter Start beginnt mit kleinen Entdeckungen.</h1><p>Spielerische Übungen für Kinder und eine verständliche Begleitung für Eltern – ohne Zeitdruck und ohne Leistungsranglisten.</p><button class="btn" type="button" id="startChild">Zur Kinderwelt</button></div>
+ <div class="hero-art" aria-hidden="true"><div class="orbit"><div class="creature">·ᴗ·</div></div></div>
+</section>
+<nav class="tabs" aria-label="Bereiche">
+ <button class="tab" id="childTab" role="tab" aria-selected="true" aria-controls="childPanel">Kinderbereich</button>
+ <button class="tab" id="parentTab" role="tab" aria-selected="false" aria-controls="parentPanel">Elternbereich</button>
+</nav>
+<main>
+<section class="panel active" id="childPanel" role="tabpanel" aria-labelledby="childTab">
+ <div class="section-head"><div><h2>Hallo, kleiner Entdecker!</h2><p>Wähle ein Abenteuer. Du kannst jederzeit pausieren.</p></div><span class="pill">Ohne Lesekenntnisse bedienbar</span></div>
+ <div class="grid">
+  <article class="card world cognitive"><div class="symbol" aria-hidden="true">◇</div><div><h3>Denkwelt</h3><p>Formen, Muster und Mengen</p></div></article>
+  <article class="card world language"><div class="symbol" aria-hidden="true">♫</div><div><h3>Sprachwelt</h3><p>Wörter, Laute und Geschichten</p></div></article>
+  <article class="card world physical"><div class="symbol" aria-hidden="true">↗</div><div><h3>Bewegungswelt</h3><p>Geschicklichkeit und Bewegung</p></div></article>
+  <article class="card world social"><div class="symbol" aria-hidden="true">♡</div><div><h3>Miteinander</h3><p>Gefühle und Gemeinschaft</p></div></article>
+ </div>
+ <div class="section-head"><div><h2>Mein erstes Denkspiel</h2><p>Finde dieselbe Form wie im Beispiel.</p></div></div>
+ <div class="card game">
+  <div class="game-target"><strong>Schau genau hin!</strong><div class="target-shape" aria-label="Blauer Kreis"></div><span class="small">Tippe auf das gleiche Bild.</span></div>
+  <div class="choices">
+   <button class="choice" type="button" data-answer="wrong" aria-label="Rotes Dreieck"><span class="shape triangle"></span></button>
+   <button class="choice" type="button" data-answer="wrong" aria-label="Roter Kreis"><span class="shape redcircle"></span></button>
+   <button class="choice" type="button" data-answer="right" aria-label="Blauer Kreis"><span class="shape circle"></span></button>
+  </div>
+  <div class="feedback" id="gameFeedback" aria-live="polite">Du kannst es ausprobieren.</div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn secondary" id="repeatGame" type="button">Noch einmal</button><button class="btn secondary" id="helpGame" type="button">Hilfe zeigen</button></div>
+ </div>
+ <div class="note"><strong>Du bestimmst dein Tempo.</strong> Es gibt keine Zeitbegrenzung. Du kannst jederzeit aufhören oder eine erwachsene Person um Hilfe bitten.</div>
+</section>
+<section class="panel" id="parentPanel" role="tabpanel" aria-labelledby="parentTab">
+ <div class="section-head"><div><h2>Elternbereich</h2><p>Übungen begleiten und den Schulstart in Ruhe vorbereiten.</p></div><span class="pill">Familienbereich · Vorschau</span></div>
+ <div class="parent-grid">
+  <article class="card"><h3>Mein Kind</h3><label for="childName" class="small">Rufname oder Kürzel (optional)</label><input id="childName" class="select" placeholder="z. B. Alex" maxlength="30"><label for="state" class="small" style="display:block;margin-top:12px">Bundesland</label><select id="state" class="select"><option>Bitte auswählen</option><option>Burgenland</option><option>Kärnten</option><option>Niederösterreich</option><option>Oberösterreich</option><option>Salzburg</option><option>Steiermark</option><option>Tirol</option><option>Vorarlberg</option><option>Wien</option></select></article>
+  <article class="card"><h3>Die vier Entwicklungsbereiche</h3>
+   <div class="domain-row"><span>Kognitive Reife</span><span class="pill">Übungsangebote</span></div>
+   <div class="domain-row"><span>Sprachliche Kompetenz</span><span class="pill">Übungsangebote</span></div>
+   <div class="domain-row"><span>Körperliche Reife</span><span class="pill">Alltagsideen</span></div>
+   <div class="domain-row"><span>Sozial-emotionale Reife</span><span class="pill">Alltagsideen</span></div>
+  </article>
+  <article class="card"><h3>Gemeinsam üben</h3><p class="muted">Kurze Spielideen, Beobachtungsanregungen und Gesprächsimpulse für den Familienalltag.</p><button class="btn secondary" type="button" id="tipsBtn">Eine Übungsidee anzeigen</button><p id="tipText" class="small" aria-live="polite"></p></article>
+  <article class="card"><h3>Wichtiger Hinweis</h3><p class="muted">Diese Plattform ist ein freiwilliges Übungs- und Informationsangebot. Sie ist kein amtlicher Schulreifetest und trifft keine Schulreifeentscheidung.</p></article>
+ </div>
+</section>
+</main>
+<footer class="footer"><span>© Frau Funkenherz · Lernen. Entdecken. Wachsen.</span><span>Prototyp · Keine amtliche Test- oder Diagnoseplattform</span></footer>
+</div>
+<script>
+const childTab=document.getElementById('childTab'),parentTab=document.getElementById('parentTab'),childPanel=document.getElementById('childPanel'),parentPanel=document.getElementById('parentPanel');
+function showPanel(which){const child=which==='child';childTab.setAttribute('aria-selected',String(child));parentTab.setAttribute('aria-selected',String(!child));childPanel.classList.toggle('active',child);parentPanel.classList.toggle('active',!child);(child?childTab:parentTab).focus()}
+childTab.addEventListener('click',()=>showPanel('child'));parentTab.addEventListener('click',()=>showPanel('parent'));document.getElementById('startChild').addEventListener('click',()=>{showPanel('child');childPanel.scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('.choice').forEach(button=>button.addEventListener('click',()=>{document.getElementById('gameFeedback').textContent=button.dataset.answer==='right'?'Das passt! Gut entdeckt!':'Schau noch einmal. Gesucht ist ein blauer, runder Kreis.'}));
+document.getElementById('repeatGame').addEventListener('click',()=>document.getElementById('gameFeedback').textContent='Du kannst es ausprobieren.');
+document.getElementById('helpGame').addEventListener('click',()=>document.getElementById('gameFeedback').textContent='Tipp: Der gesuchte Kreis ist rund und blau.');
+document.getElementById('tipsBtn').addEventListener('click',()=>document.getElementById('tipText').textContent='Sortiert gemeinsam drei Gegenstände nach Form oder Farbe. Lasst das Kind erklären oder zeigen, warum sie zusammengehören.');
+document.getElementById('modeBtn').addEventListener('click',e=>{const neutral=document.getElementById('app').classList.toggle('neutral');e.currentTarget.textContent=neutral?'Darstellung: Neutral':'Darstellung: Funkenherz';e.currentTarget.setAttribute('aria-pressed',String(neutral))});
+</script>
+</body>
+</html>
